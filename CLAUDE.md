@@ -23,3 +23,13 @@ capas com selo de certificadora). Nenhum conteúdo dos simulados fica aqui.
 - Não apagar arquivo de `ig/` que esteja sendo publicado (o Instagram baixa pela URL na hora de publicar).
 - Antes de commit manual, `git pull`: o robô empurra direto na `main`.
 - Público: nada privado aqui. Sem build, dependências ou testes.
+
+## Verificação
+
+Depois de mexer nas páginas (as 3 existem e todo link local resolve; rc=0 = ok):
+
+```bash
+python -I -c "import re,pathlib,sys;b=pathlib.Path('.');ruins=[(p,u) for p in ('index.html','privacidade.html','termos.html') for u in re.findall(r'(?:href|src)=\"([^\"#?]+)',(b/p).read_text(encoding='utf-8')) if not re.match(r'(https?:|mailto:|tel:|data:|//)',u) and not (b/u.lstrip('/')).exists()];print('ok' if not ruins else ruins);sys.exit(bool(ruins))"
+```
+
+Regra de marcas (sem selo de certificadora) não tem checagem automática: conferir a imagem antes de publicar.
